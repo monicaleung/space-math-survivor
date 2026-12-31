@@ -1,0 +1,85 @@
+/* Colours for the page. The moon and characters get theirs from COLORS in game.js. */
+:root{
+  --space:#5b3fc4; --space-dark:#432b9c; --ink:#3b2f63; --panel:#ffffff;
+  --blue-dark:#1b7fc0; --green-dark:#27963d;
+  --red-dark:#c93636;
+  --xp:#2fb4ff; --plain:#ece8fb; --plain-dark:#c9c0ec;
+}
+*{ box-sizing:border-box }
+[hidden]{ display:none !important }
+html,body{ height:100%; margin:0; overflow:hidden; overscroll-behavior:none }
+body{ background:var(--space); color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+button{ font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+
+/* ===== Game layout: top bar, moon, bottom bar ===== */
+.app{ --bars:148px; height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+#arena{ display:block; aspect-ratio:400/640; touch-action:none; border-radius:14px;
+  width:min(100vw, calc((100dvh - var(--bars) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 400 / 640)) }
+.topbar,.bottombar{ width:min(100vw, 520px); padding:0 10px; display:flex; align-items:center; justify-content:space-between }
+.topbar{ height:56px }
+.bottombar{ flex-wrap:wrap; gap:6px }
+.buttons{ display:flex; gap:8px }
+.iconbtn{ width:48px; height:48px; border:0; border-radius:14px; background:var(--space-dark); color:#fff; font-size:22px }
+.iconbtn:disabled{ opacity:.4 }
+.timer,.level{ color:#fff; font-weight:800; font-variant-numeric:tabular-nums }
+.timer{ font-size:28px }
+.level{ font-size:24px }
+.powers{ flex:1 1 0; min-width:0; display:flex; gap:6px; height:44px; align-items:center } /* six powers must fit on one line */
+.power{ position:relative; flex:0 1 44px; min-width:0; height:44px; border-radius:12px; background:var(--space-dark); display:grid; place-items:center; font-size:22px }
+.power-level{ position:absolute; right:-3px; bottom:-3px; min-width:20px; height:20px; border-radius:10px; background:#fff; color:var(--ink);
+  font-size:14px; font-weight:800; line-height:20px; text-align:center }
+.xp{ flex:0 0 100%; height:18px; border-radius:9px; background:var(--space-dark); overflow:hidden; border:3px solid var(--space-dark) }
+.xp-fill{ height:100%; width:0; border-radius:6px; background:var(--xp); transition:width .15s }
+.xp-fill.is-boss{ background:#ff6b74 }
+
+/* ===== Screens on top of the game ===== */
+.overlay{ position:fixed; inset:0; display:flex; padding:16px; overflow:auto; background:rgba(67,43,156,.72) }
+.panel{ margin:auto; width:100%; max-width:420px; padding:24px 20px; border-radius:24px; background:var(--panel); text-align:center;
+  display:flex; flex-direction:column; gap:14px; box-shadow:0 8px 0 rgba(0,0,0,.2) }
+h1,h2,p{ margin:0 }
+h1{ font-size:36px; line-height:1.1; font-weight:900; color:var(--space) }
+h2{ font-size:30px; font-weight:900 }
+p{ font-size:20px; line-height:1.4 }
+.sum{ font-size:44px; font-variant-numeric:tabular-nums }
+
+.big-btn,.answer,.card{ border:0; border-radius:18px; color:#fff; font-weight:800 }
+.big-btn{ min-height:64px; padding:10px 18px; font-size:26px }
+.big-btn small{ font-size:18px; font-weight:700; margin-left:6px }
+.best{ display:block; font-size:18px; font-weight:700 }
+.best:empty{ display:none }
+.won-best{ font-size:24px; font-weight:800; color:var(--space) }
+.big-btn:active,.answer:active,.card:active{ transform:translateY(3px) }
+.big-btn,.answer{ background:var(--blue-dark); box-shadow:0 6px 0 #125a8a }
+.big-btn.easy{ background:var(--green-dark); box-shadow:0 6px 0 #1b6e2c }
+.big-btn.hard{ background:var(--red-dark); box-shadow:0 6px 0 #942424 }
+.big-btn.plain{ background:var(--plain); color:var(--ink); box-shadow:0 6px 0 var(--plain-dark) }
+
+.answers{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.answer{ min-height:84px; font-size:34px; font-variant-numeric:tabular-nums }
+.answer:disabled{ opacity:.35; cursor:default }
+.answer.is-right{ opacity:1; background:var(--green-dark); box-shadow:0 6px 0 #1b6e2c }
+.answer.is-wrong{ opacity:1; background:var(--red-dark); box-shadow:0 6px 0 #942424 }
+
+.cards{ display:flex; flex-direction:column; gap:14px }
+.card{ display:flex; align-items:center; gap:14px; min-height:96px; padding:12px 16px; text-align:left; background:var(--plain); color:var(--ink); box-shadow:0 6px 0 var(--plain-dark) }
+.card-icon{ font-size:40px }
+.card-words{ display:flex; flex-direction:column; gap:2px }
+.card-name{ font-size:24px; font-weight:900 }
+.card-flavor{ font-size:18px; font-weight:600 }
+.card-level{ font-size:16px; font-weight:600; opacity:.75 }
+
+/* ===== Phone turned sideways: bars go beside the moon ===== */
+@media (orientation:landscape) and (max-height:500px){
+  .app{ --bars:12px; flex-direction:row; gap:12px }
+  .topbar,.bottombar{ width:150px; height:auto; flex-direction:column; gap:12px; padding:0 }
+  .bottombar{ flex-wrap:nowrap }
+  .powers{ flex:none; flex-wrap:wrap; justify-content:center; height:auto; min-height:44px }
+  .power{ flex:0 0 44px }
+  .xp{ flex:0 0 18px; width:100% }
+  .panel{ max-width:560px; padding:16px; gap:10px }
+  .answers{ grid-template-columns:repeat(4,1fr) }
+  .answer{ min-height:64px; font-size:26px }
+}

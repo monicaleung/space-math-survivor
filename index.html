@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b3fc4">
+  <title>Space Maths Survivor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="buttons">
+        <button type="button" id="pause" class="iconbtn" aria-label="Pause">⏸</button>
+        <button type="button" id="mute" class="iconbtn" aria-pressed="false" aria-label="Turn sound off">🔊</button>
+      </div>
+      <span class="timer" id="timer">0:00</span>
+    </header>
+
+    <canvas id="arena" aria-label="The moon, where you fight the aliens"></canvas>
+
+    <footer class="bottombar">
+      <div class="powers" id="powers" aria-label="Your powers"></div>
+      <span class="level" id="level">Level 1</span>
+      <div class="xp"><div class="xp-fill" id="xp-fill"></div></div>
+    </footer>
+  </main>
+
+  <section class="overlay" data-status="start">
+    <div class="panel">
+      <h1>Space Maths Survivor</h1>
+      <p>Hold and drag to fly. You shoot by yourself. Grab crystals, answer sums and beat the giant alien!</p>
+      <button type="button" class="big-btn easy" data-difficulty="easy">Easy <small>P1–P2</small><span class="best" data-best="easy"></span></button>
+      <button type="button" class="big-btn medium" data-difficulty="medium">Medium <small>P3–P4</small><span class="best" data-best="medium"></span></button>
+      <button type="button" class="big-btn hard" data-difficulty="hard">Hard <small>P5–P6</small><span class="best" data-best="hard"></span></button>
+    </div>
+  </section>
+
+  <section class="overlay" data-status="sum" hidden>
+    <div class="panel">
+      <h2 class="sum" id="sum-text"></h2>
+      <p id="sum-help" aria-live="polite"></p>
+      <div class="answers" id="answers"></div>
+      <button type="button" class="big-btn" id="next-btn" hidden>Next</button>
+    </div>
+  </section>
+
+  <section class="overlay" data-status="power" hidden>
+    <div class="panel">
+      <h2>Pick a power</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="overlay" data-status="paused" hidden>
+    <div class="panel">
+      <h2>Paused</h2>
+      <button type="button" class="big-btn" id="continue-btn">Continue</button>
+      <button type="button" class="big-btn plain" data-home>Stop this game</button>
+    </div>
+  </section>
+
+  <section class="overlay" data-status="over" hidden>
+    <div class="panel">
+      <h2>Oh no!</h2>
+      <p id="over-text"></p>
+      <button type="button" class="big-btn" data-again>Try again</button>
+      <button type="button" class="big-btn plain" data-home>Change level</button>
+    </div>
+  </section>
+
+  <section class="overlay" data-status="won" hidden>
+    <div class="panel">
+      <h1>You win!</h1>
+      <p id="won-text"></p>
+      <p class="won-best" id="won-best"></p>
+      <button type="button" class="big-btn" data-again>Play again</button>
+      <button type="button" class="big-btn plain" data-home>Change level</button>
+    </div>
+  </section>
+
+  <script src="sums.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
